@@ -1,4 +1,5 @@
-opencv-python
-mediapipe
-numpy
-tensorflow
+mediapipe>=0.10.32,<0.11
+opencv-contrib-python>=4.8,<5
+numpy>=1.26,<3
+onnx>=1.17,<2
+h5py>=3.12,<4

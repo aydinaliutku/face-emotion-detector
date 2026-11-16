@@ -1,79 +1,48 @@
-# 🎭 Face & Emotion Detector
+# Face Expression Detector
 
-Real-time face and emotion detection using Python, OpenCV, TensorFlow, and MediaPipe.
+Detect faces on a webcam stream or in a still image, then classify the visible expression of each face. MediaPipe's BlazeFace finds the faces. OpenCV DNN runs a CNN trained on FER-2013 with published Keras weights.
 
-This is a beginner-friendly AI project that uses your webcam to detect faces and classify emotions using a CNN model trained on the FER2013 dataset.
+![Example image with one detected face and its FER-2013 expression label](examples/annotated.jpg)
 
----
+The expression score is the classifier's softmax output for one visible facial crop. The label describes the model's image category.
 
-## ✅ Features
+## Quick start
 
-- Real-time face detection from webcam (MediaPipe)
-- Emotion classification using pre-trained Keras model
-- Clean and modular codebase
+Use Python 3.12 in a virtual environment. On Debian or Ubuntu, install `libgl1` and `libgles2` for OpenCV and MediaPipe if they are missing.
 
----
-
-## 🛠 Requirements
-
-```
-pip install -r requirements.txt
+```bash
+python -m pip install -r requirements.txt
+python fetch_models.py
+python detector.py --image examples/astronaut.jpg --output outputs/annotated.jpg
 ```
 
-> Make sure your Python version is between **3.7 – 3.10** for TensorFlow compatibility.
+The setup script fetches the two models into `model/` and verifies SHA-256 checksums. The still-image command can run without a webcam or a display window.
 
----
+## Webcam
 
-## 📁 Folder Structure
-
-```
-face-emotion-detector/
-│
-├── detector.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── model/
-    └── emotion_detection_model.h5   ← Not uploaded to GitHub
+```bash
+python detector.py --camera 0 --stride 5
 ```
 
----
+This mode opens a desktop window. Press **Q** or **Esc** to close it. The detector analyzes the first frame and then every fifth frame by default. It draws the most recent labels between analyses. Webcam frames are processed in memory. The image mode writes only the requested annotated file.
 
-## 🔗 Download the Model
+## Inference pipeline
 
-The model file `emotion_detection_model.h5` is **not included** in this repo due to size limits.
+1. Run the MediaPipe Face Detector on an RGB frame.
+2. Clip each bounding box to the image and resize the grayscale crops to 48 × 48.
+3. Rebuild the original CNN inference graph in ONNX from the HDF5 weights. Convert Keras's channel layout for OpenCV DNN.
+4. Score all face crops in one batch using the upstream class order. Draw the top label and its score.
 
-You can download it from:
-- [Download model.h5 from ibhanu/emotion-detection](https://github.com/ibhanu/emotion-detection/raw/master/model.h5)
-- or [Hugging Face](https://huggingface.co)
+The Keras and OpenCV DNN implementations were checked on identical crops. The project uses the pretrained expression checkpoint for inference.
 
-Place the file inside the `model/` folder before running the code.
-
----
-
-## ▶️ Run the Project
-
-```
-python detector.py
+```bash
+python -m unittest discover -s tests
 ```
 
-Press **Q** to quit the webcam stream.
+## Credits
 
----
+- FER-2013 weights and architecture from [ibhanu/emotion-detection](https://github.com/ibhanu/emotion-detection/tree/b6bb9fb3da85efbb7f932241a4c6196dcaa561b1) and its cited work.
+- BlazeFace short-range face detector from [Google MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/face_detector).
+- NASA photograph of Eileen Collins, in the public domain and distributed by [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut).
 
-## To-Do
-
-- [ ] Integrate smile detection  
-- [ ] Add logging and save results  
-- [ ] Upload demo to Huggingface Spaces  
-
----
-
-## 👤 Author
-
-Ali Utku Aydın  
-[GitHub](https://github.com/aydinaliutku) | [LinkedIn](https://www.linkedin.com/in/ali-utku-ayd%C4%B1n-643629191/)
-
----
-
-> Feel free to fork this repo, improve it, and show your own touch!
+See [LICENSE](LICENSE) for this project's source code.
