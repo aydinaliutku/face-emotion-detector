@@ -46,3 +46,6 @@ python -m unittest discover -s tests
 - NASA photograph of Eileen Collins, in the public domain and distributed by [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut).
 
 See [LICENSE](LICENSE) for this project's source code.
+
+CI checks installation, dependency compatibility, unit tests and CLI examples on Python 3.12 for each push and pull request. You can also run it from the Actions tab.
+The integration test downloads the checksum-verified model files and runs still-image inference.
