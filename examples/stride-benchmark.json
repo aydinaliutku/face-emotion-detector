@@ -1,0 +1,37 @@
+{
+  "video": "nasa-replay.mp4",
+  "video_sha256": "a9f61b9802ae74e228ebae8cfb613a9f334ce6b902371f8b6b6837a05e48fcd6",
+  "image_size": [
+    400,
+    300
+  ],
+  "source_fps": 15.0,
+  "opencv_threads": 1,
+  "python": "3.12.16",
+  "opencv": "4.14.0",
+  "mediapipe": "0.10.35",
+  "runs": [
+    {
+      "stride": 1,
+      "frames": 45,
+      "inference_frames": 45,
+      "faces_detected_per_inference": [
+        1,
+        2
+      ],
+      "median_inference_ms": 7.179,
+      "processing_ms_per_frame": 7.583
+    },
+    {
+      "stride": 5,
+      "frames": 45,
+      "inference_frames": 9,
+      "faces_detected_per_inference": [
+        1,
+        1
+      ],
+      "median_inference_ms": 6.572,
+      "processing_ms_per_frame": 1.503
+    }
+  ]
+}
